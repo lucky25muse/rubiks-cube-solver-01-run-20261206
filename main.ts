@@ -16,9 +16,10 @@ import { initTables, solve } from './twophase.mjs';
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-// Fixed work budget per cube (nodes, never the clock). ~12M finds the practice set in ~6 s here;
-// the wall cost is bounded by this count, so a harder final set cannot time the run out.
-const NODE_BUDGET = 12000000;
+// Fixed work budget per cube (nodes, never the clock). ~20M finds the practice set in a few more
+// seconds than ~12M here but stays well inside the grader's 60 s wall; the wall cost is bounded by
+// this count, so a harder final set cannot time the run out.
+const NODE_BUDGET = 20000000;
 
 const solves = (cube, moves) => {
   if (!Array.isArray(moves) || moves.length > 64) return false;
